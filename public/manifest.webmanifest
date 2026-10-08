@@ -1,0 +1,10 @@
+{
+  "name": "Clairon — apprendre à sonner",
+  "short_name": "Clairon",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#14182b",
+  "theme_color": "#14182b",
+  "lang": "fr",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
