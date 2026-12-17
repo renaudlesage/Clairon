@@ -7,6 +7,7 @@ import Notes from './pages/Notes.jsx';
 import Accordeur from './pages/Accordeur.jsx';
 import Pratique from './pages/Pratique.jsx';
 import Lecteur from './components/Lecteur.jsx';
+import { LIBELLE, appliquerAffichage, lireAffichage } from './affichage.js';
 
 const ONGLETS = [
   ['accueil', 'Accueil', '🏠'],
@@ -22,6 +23,7 @@ export default function App() {
   const [onglet, setOnglet] = useState('accueil');
   const [ouvert, setOuvert] = useState(null);
   const [reglages, setReglages] = useState(false);
+  const [affichage, setAffichage] = useState(lireAffichage);
   const [ton, setTon] = usePersistant('clairon.tonalite', 'sib');
   const [tol, setTol] = usePersistant('clairon.tolerance', 25);
   const [progres, setProgres] = usePersistant('clairon.progres', PROGRES_VIDE);
@@ -117,6 +119,21 @@ export default function App() {
               ].map(([v, l]) => (
                 <button key={v} className={tol === v ? 'puce on' : 'puce'} onClick={() => setTol(v)}>
                   {l} (±{v} cents)
+                </button>
+              ))}
+            </div>
+            <p className="etiquette">Affichage</p>
+            <div className="puces">
+              {['auto', 'clair', 'sombre'].map((c) => (
+                <button
+                  key={c}
+                  className={affichage === c ? 'puce on' : 'puce'}
+                  onClick={() => {
+                    appliquerAffichage(c);
+                    setAffichage(c);
+                  }}
+                >
+                  {LIBELLE[c]}
                 </button>
               ))}
             </div>

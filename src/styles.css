@@ -10,7 +10,53 @@
   --vert: #55c98a;
   --rouge: #e3675f;
   --rayon: 14px;
+  /* Couleurs qui changent avec le thème (sombre ici, clair plus bas) */
+  --sur-laiton: #1b1607;
+  --sur-vert: #0c2416;
+  --vert-fond: #1f3b37;
+  --nav-fond: rgba(20, 24, 43, 0.96);
   color-scheme: dark;
+}
+
+/* Thème clair. Choix Auto / Clair / Sombre dans les Réglages :
+   data-theme="clair" | "sombre" sur <html>, absent = Auto (suit
+   l'appareil ; sombre s'il n'indique rien). Les deux blocs portent
+   les mêmes valeurs. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="sombre"]) {
+    --fond: #f6f3ea;
+    --fond-2: #ece7da;
+    --carte: #ffffff;
+    --bord: #d6cfbd;
+    --texte: #1c1f33;
+    --doux: #5a5f78;
+    --laiton: #8a5a00;
+    --laiton-clair: #b07a12;
+    --vert: #1d7a4a;
+    --rouge: #b3382f;
+    --sur-laiton: #ffffff;
+    --sur-vert: #ffffff;
+    --vert-fond: #e2f2e8;
+    --nav-fond: rgba(255, 255, 255, 0.96);
+    color-scheme: light;
+  }
+}
+:root[data-theme="clair"] {
+  --fond: #f6f3ea;
+  --fond-2: #ece7da;
+  --carte: #ffffff;
+  --bord: #d6cfbd;
+  --texte: #1c1f33;
+  --doux: #5a5f78;
+  --laiton: #8a5a00;
+  --laiton-clair: #b07a12;
+  --vert: #1d7a4a;
+  --rouge: #b3382f;
+  --sur-laiton: #ffffff;
+  --sur-vert: #ffffff;
+  --vert-fond: #e2f2e8;
+  --nav-fond: rgba(255, 255, 255, 0.96);
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -61,11 +107,11 @@ p { margin: 0; }
 .stats strong { font-size: 1.5rem; color: var(--laiton); }
 .stats span { font-size: 0.75rem; color: var(--doux); }
 
-.badge { font-size: 0.75rem; background: var(--vert); color: #0c2416; border-radius: 99px; padding: 2px 8px; vertical-align: middle; margin-left: 6px; }
+.badge { font-size: 0.75rem; background: var(--vert); color: var(--sur-vert); border-radius: 99px; padding: 2px 8px; vertical-align: middle; margin-left: 6px; }
 
 .btn {
   background: var(--laiton);
-  color: #1b1607;
+  color: var(--sur-laiton);
   border: 0;
   border-radius: 12px;
   padding: 12px 16px;
@@ -133,7 +179,7 @@ ol.liste { counter-reset: none; }
 .touche.silence { color: var(--doux); font-weight: 500; }
 .puces { display: flex; flex-wrap: wrap; gap: 6px; }
 .puce { background: var(--fond-2); border: 1px solid var(--bord); border-radius: 99px; padding: 7px 12px; cursor: pointer; font-size: 0.88rem; }
-.puce.on { background: var(--laiton); color: #1b1607; border-color: var(--laiton); font-weight: 600; }
+.puce.on { background: var(--laiton); color: var(--sur-laiton); border-color: var(--laiton); font-weight: 600; }
 
 .champ { display: flex; flex-direction: column; gap: 6px; color: var(--doux); font-size: 0.85rem; }
 .champ input { background: var(--fond-2); border: 1px solid var(--bord); border-radius: 10px; padding: 12px; color: var(--texte); font-size: 1rem; }
@@ -156,7 +202,7 @@ ol.liste { counter-reset: none; }
 .aiguille .petit { fill: var(--doux); font-size: 10px; }
 .echelle { display: flex; flex-direction: column; gap: 6px; }
 .barreau { display: flex; justify-content: space-between; background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 10px 14px; cursor: pointer; }
-.barreau.on { border-color: var(--vert); background: #1f3b37; }
+.barreau.on { border-color: var(--vert); background: var(--vert-fond); }
 
 /* Entraîneur */
 .ligne-titre { display: flex; justify-content: space-between; align-items: center; }
@@ -178,7 +224,7 @@ ol.liste { counter-reset: none; }
   max-width: 640px;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  background: rgba(20, 24, 43, 0.96);
+  background: var(--nav-fond);
   backdrop-filter: blur(8px);
   border-top: 1px solid var(--bord);
   padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
